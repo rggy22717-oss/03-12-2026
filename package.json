@@ -1,0 +1,16 @@
+{
+  "name": "devops-lab-cicd-verification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный проект для проверки работоспособности CI/CD pipeline",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "smoke": "node scripts/smoke.js",
+    "start": "node scripts/serve.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

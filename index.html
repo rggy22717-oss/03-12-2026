@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный стенд для проверки работоспособности CI/CD pipeline: jobs, steps, artifacts, deployment и smoke test.">
+  <meta name="theme-color" content="#101827">
+  <title>DevOps Lab — проверка CI/CD</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">D</span><span>DEVOPS <b>LAB</b></span></a>
+    <nav aria-label="Основная навигация">
+      <a href="#pipeline">Pipeline</a><a href="#scenarios">Сценарии</a><a href="#evidence">Контроль результата</a>
+    </nav>
+    <span class="status-pill"><i></i> Учебный стенд</span>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">РО 3.1 · ТЕМА 3.1.61</p>
+        <h1>Проверяй процесс.<br><span>Доверяй результату.</span></h1>
+        <p class="hero-lead">Практический стенд для проверки полного жизненного цикла CI/CD: от события в Git до публикации и проверки доступности сайта.</p>
+        <div class="hero-actions"><a class="button primary" href="#pipeline">Изучить pipeline <span>↗</span></a><a class="button secondary" href="#scenarios">Проверить сценарии</a></div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-head"><span>Последний учебный запуск</span><span class="run-state"><i></i> READY</span></div>
+        <div class="run-id">#2026.061</div>
+        <div class="run-meta"><span>branch <b>main</b></span><span>commit <b>cicd-lab</b></span></div>
+        <div class="mini-pipeline"><span class="done">01</span><span class="line"></span><span class="done">02</span><span class="line"></span><span class="pending">03</span></div>
+        <div class="mini-labels"><span>Build</span><span>Test</span><span>Deploy</span></div>
+        <p class="panel-note">Демонстрационная схема. Фактический статус удалённого запуска смотрите во вкладке Actions репозитория.</p>
+      </div>
+    </section>
+    <section class="section" id="pipeline">
+      <div class="section-heading"><div><p class="eyebrow">01 / PIPELINE</p><h2>Каждый этап под контролем</h2></div><p>Зелёный статус — только начало проверки. Важно изучить зависимости, артефакт и опубликованное приложение.</p></div>
+      <div class="pipeline-grid">
+        <article class="stage"><div class="stage-top"><span class="stage-number">01</span><span class="tag">SOURCE</span></div><div class="stage-icon">⌘</div><h3>Build</h3><p>Получение исходного кода, установка Node.js и зависимостей, формирование каталога <code>dist</code>.</p><span class="stage-foot">Результат: website-dist</span></article>
+        <article class="stage"><div class="stage-top"><span class="stage-number">02</span><span class="tag">QUALITY</span></div><div class="stage-icon">✓</div><h3>Test</h3><p>Автоматические проверки HTML, ресурсов и конфигурации. Ошибка теста блокирует публикацию.</p><span class="stage-foot">Результат: test report</span></article>
+        <article class="stage"><div class="stage-top"><span class="stage-number">03</span><span class="tag">DELIVERY</span></div><div class="stage-icon">↗</div><h3>Deploy</h3><p>Передача артефакта в GitHub Pages только после успешного завершения Build и Test.</p><span class="stage-foot">Результат: опубликованный сайт</span></article>
+      </div>
+      <div class="dependency"><span>build</span><b>→</b><span>test</span><b>→</b><span class="deploy-node">deploy</span><small>needs: [build, test]</small></div>
+    </section>
+    <section class="section scenario-section" id="scenarios">
+      <div class="section-heading"><div><p class="eyebrow">02 / SCENARIOS</p><h2>Проверь оба исхода</h2></div><p>Положительный сценарий подтверждает штатный путь. Отрицательный показывает, что система останавливается при обнаружении дефекта.</p></div>
+      <div class="scenario-grid">
+        <article class="scenario-card success-card"><div class="scenario-icon">✓</div><p class="eyebrow">POSITIVE CASE</p><h3>Успешный pipeline</h3><ol><li>Отправить корректный commit в <code>main</code>.</li><li>Убедиться, что Build и Test завершились успешно.</li><li>Проверить публикацию и открыть URL сайта.</li></ol><div class="expected"><b>Ожидаемый результат</b><span>Build ✓ &nbsp; Test ✓ &nbsp; Deploy ✓</span></div></article>
+        <article class="scenario-card failure-card"><div class="scenario-icon">!</div><p class="eyebrow">NEGATIVE CASE</p><h3>Контролируемая ошибка</h3><ol><li>Создать ветку <code>failure-demo</code>.</li><li>Отправить её в GitHub: тестовый job получит флаг симуляции отказа.</li><li>Открыть логи Test и убедиться, что Deploy пропущен.</li></ol><div class="expected"><b>Ожидаемый результат</b><span>Build ✓ &nbsp; Test ✕ &nbsp; Deploy —</span></div></article>
+      </div>
+      <p class="hint">Симуляция включается только в ветке <code>failure-demo</code>. Основная ветка и обычные pull request не затрагиваются.</p>
+    </section>
+    <section class="section" id="evidence">
+      <div class="section-heading"><div><p class="eyebrow">03 / EVIDENCE</p><h2>Что сохранить для отчёта</h2></div><p>Фиксируй доказательства каждого уровня проверки, а не только общий значок статуса.</p></div>
+      <div class="evidence-layout">
+        <div class="evidence-list">
+          <label><input type="checkbox"> Название workflow, Run ID, ветка и commit SHA</label>
+          <label><input type="checkbox"> Итоговые статусы обязательных jobs и steps</label>
+          <label><input type="checkbox"> Логи первого проблемного шага (если есть ошибка)</label>
+          <label><input type="checkbox"> Имя и содержимое артефакта сборки</label>
+          <label><input type="checkbox"> Статус deployment и адрес опубликованного сайта</label>
+          <label><input type="checkbox"> Результат smoke test и скриншот открытой страницы</label>
+        </div>
+        <aside class="smoke-card"><span class="smoke-symbol">⌁</span><h3>Smoke test</h3><p>Короткая проверка доступности главной страницы после публикации. Она выявляет HTTP-ошибку или отсутствие ожидаемого содержимого, но не гарантирует отсутствие всех дефектов.</p><code>npm run smoke</code><p class="muted">Требуется переменная SMOKE_URL с реальным URL проекта.</p></aside>
+      </div>
+    </section>
+    <section class="closing"><p class="eyebrow">CHECK · ANALYZE · IMPROVE</p><h2>Работоспособность подтверждается доказательствами.</h2><p>Проверь trigger, jobs, steps, dependencies, artifact, deployment и само приложение.</p></section>
+  </main>
+  <footer><span>DEVOPS LAB · Тема 3.1.61</span><span>Учебный проект · 2026</span></footer>
+</body>
+</html>
